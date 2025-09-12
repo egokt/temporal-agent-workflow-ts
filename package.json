@@ -1,6 +1,6 @@
 {
   "name": "temporal-agent-workflow-ts",
-  "description": "Workflow parts of the temporal-agent-ts AI Agent infra running on the Temporal durable execution framework",
+  "description": "The Workflow part of the temporal-agent-ts AI Agent infra running on the Temporal durable execution framework",
   "version": "0.0.0",
   "main": "./index.js",
   "types": "./index.d.ts",
@@ -27,6 +27,7 @@
     "build:prod": "npm run clean && npm run compile:prod && npm run copy-artifacts",
     "build:watch": "npm run build && concurrently 'tsc -p tsconfig.build.json -w' 'npm run monitor -- npm run copy-artifacts'",
     "monitor": "fswatch -0 ${npm_package_config_files_package} | xargs -n 1 -0 -I {}",
+    "monitor:build": "fswatch -0 build | xargs -n 1 -0 -I {}",
     "monitor:package": "fswatch -0 ${npm_package_config_files_package} | xargs -n 1 -0 -I {}",
     "format": "prettier --write . && eslint src tests --fix",
     "format:check": "prettier --check . && eslint src tests --max-warnings 0",
@@ -38,7 +39,9 @@
     "ci:check": "npm run lint:check && npm run format:check && npm run test",
     "test": "NODE_OPTIONS=\"--experimental-vm-modules\" npx jest",
     "test:watch": "NODE_OPTIONS=\"--experimental-vm-modules\" npx jest --watch",
-    "ship": "npm run build && cd build && npm publish && cd -"
+    "ship": "npm run build && cd build && npm publish && cd -",
+    "install:local": "install_local() { PWD_SAVED=${PWD}; cd $1 && npm i --install-links ${PWD_SAVED}/build && cd -; }; install_local",
+    "install:local:watch": "npm run monitor:build -- npm run install:local"
   },
   "devDependencies": {
     "@eslint/js": "^9.35.0",
