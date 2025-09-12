@@ -15,7 +15,7 @@ npx concurrently "npm run build:watch" "npm run insall:local:watch -- ${TEMPORAL
 ```
 
 Alternatively, you can run `npm run build:watch` and
-`npm run install:local:watch -- <path to temporal-worker in example>` in two seperate terminals.
+`npm run install:local:watch -- <path to temporal-worker in example>` in two separate terminals.
 
 These commands are needed for temporal-worker to be able to use your local copy of temporal-agent-workflow-ts without
 symlinks, which would cause the container for temporal-worker example to fail (because symlink target is not available
