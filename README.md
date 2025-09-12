@@ -4,7 +4,7 @@ This package is built on [package-template commit 596cabc](https://github.com/eg
 
 # Development
 
-This package is designed only to be used together with [tempral-agent-ts](https://github.com/egokt/temporal-agent-ts).
+This package is designed only to be used together with [temporal-agent-ts](https://github.com/egokt/temporal-agent-ts).
 
 To develop the examples in the temporal-agent-ts repo while changing the code for this package, you can
 run the following command after replacing the path to your local copy of temporal-agent-ts:
